@@ -4,7 +4,7 @@
 
 Semgrep rules for the bug classes behind security advisories I reported and the maintainers published. Each class has a short guide on how to protect your own code. The write-ups for the advisories are in [kasparovabi/security-research](https://github.com/kasparovabi/security-research).
 
-Only published and fixed issues are used here. Reports that are still in private triage do not appear in the rules, the tests or this README.
+Only published issues are used here. All of them are fixed except the Supabase RLS advisory, which lists no patched version. Reports that are still in private triage do not appear in the rules, the tests or this README.
 
 ## Layout
 
@@ -105,7 +105,7 @@ Python 3.13 removed the modules listed in PEP 594 (`cgi`, `pipes`, `telnetlib`, 
 
 ## Limits
 
-These rules are heuristics. Some need context that Semgrep cannot see (for example a Host check in another middleware), so treat a finding as a place to look. The taint rules only follow data inside one function. Issues and pull requests with false positives or missed cases are welcome.
+These rules are heuristics. Some need context that Semgrep cannot see (for example a Host check in another middleware), so treat a finding as a place to look. The taint rules only follow data inside one function. The Supabase RLS rules are regular expressions over single SQL statements: they do not replay migrations, and they do not report a table on which row level security was never enabled. Issues and pull requests with false positives or missed cases are welcome.
 
 ## License
 

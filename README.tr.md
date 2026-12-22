@@ -4,7 +4,7 @@
 
 Bildirdiğim ve bakımcıların yayınladığı güvenlik açıklarının ardındaki hata sınıfları için Semgrep kuralları. Her sınıfın yanında kendi kodunuzu nasıl koruyacağınıza dair kısa bir rehber var. Açıkların teknik yazıları [kasparovabi/security-research](https://github.com/kasparovabi/security-research) deposunda.
 
-Burada yalnızca yayınlanmış ve düzeltilmiş açıklar kullanılır. Hâlâ gizli incelemede olan bildirimler kurallarda, testlerde ve bu metinde yer almaz.
+Burada yalnızca yayınlanmış açıklar kullanılır. Supabase RLS advisory'si dışında hepsi düzeltildi, onun için yamalı sürüm belirtilmemiş. Hâlâ gizli incelemede olan bildirimler kurallarda, testlerde ve bu metinde yer almaz.
 
 ## Dizin yapısı
 
@@ -78,7 +78,7 @@ Python 3.13, PEP 594'te listelenen modülleri kaldırdı (`cgi`, `pipes`, `telne
 
 ## Sınırlar
 
-Bu kurallar sezgiseldir. Bazıları Semgrep'in göremediği bağlama ihtiyaç duyar (örneğin başka bir ara katmanda yapılan Host denetimi), bu yüzden her bulguyu bakılacak bir yer olarak ele alın. Taint kuralları veriyi yalnızca tek bir fonksiyon içinde izler. Yanlış pozitif ya da kaçırılan durumlar için issue ve pull request açabilirsiniz.
+Bu kurallar sezgiseldir. Bazıları Semgrep'in göremediği bağlama ihtiyaç duyar (örneğin başka bir ara katmanda yapılan Host denetimi), bu yüzden her bulguyu bakılacak bir yer olarak ele alın. Taint kuralları veriyi yalnızca tek bir fonksiyon içinde izler. Supabase RLS kuralları tek tek SQL ifadelerine bakan düzenli ifadelerdir. Migration dosyalarını sırayla uygulamazlar ve satır düzeyi güvenliği hiç açılmamış bir tabloyu bildirmezler. Yanlış pozitif ya da kaçırılan durumlar için issue ve pull request açabilirsiniz.
 
 ## Lisans
 
